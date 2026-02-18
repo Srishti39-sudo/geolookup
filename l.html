@@ -1,0 +1,92 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Kundli Form</title>
+  <link rel="stylesheet" href="l.css" />
+</head>
+
+<body>
+  <div class="page">
+    <div class="card">
+      <h2>Enter Your Birth Details</h2>
+      <p>Get your personalized Kundli with accurate predictions.</p>
+
+      <form id="kundliForm">
+
+        <!-- NAME + GENDER -->
+        <div class="row">
+          <input type="text" name="name" placeholder="Your Name" required />
+
+          <select name="gender" required>
+            <option value="">Select Gender</option>
+            <option value="male">Male</option>
+            <option value="female">Female</option>
+          </select>
+        </div>
+
+        <!-- DATE -->
+        <div class="row">
+          <select name="day" required>
+            <option value="">Day</option>
+          </select>
+
+          <select name="month" required>
+            <option value="">Month</option>
+          </select>
+
+          <select name="year" required>
+            <option value="">Year</option>
+          </select>
+        </div>
+
+        <!-- TIME -->
+        <div class="row">
+          <select name="hour" required>
+            <option value="">Birth Hour</option>
+          </select>
+
+          <select name="minute" required>
+            <option value="">Birth Minute</option>
+          </select>
+        </div>
+
+        <!-- LOCATION -->
+        <div class="row location-row">
+
+          <!-- COUNTRY DROPDOWN -->
+          <select id="countrySelect" name="country" required>
+            <option value="">Select Country</option>
+          </select>
+
+          <!-- BIRTH PLACE INPUT -->
+          <div class="location-input-wrapper">
+            <input
+              type="text"
+              id="birthPlace"
+              placeholder="Birth Place"
+              autocomplete="off"
+              required
+            />
+
+            <!-- SUGGESTION BOX -->
+            <div id="suggestionsBox" class="suggestions-box"></div>
+          </div>
+
+        </div>
+
+        <button type="submit" class="submit-btn">
+          Create Your Kundli
+        </button>
+
+      </form>
+    </div>
+  </div>
+
+  <!-- IMPORTANT: ORDER MATTERS -->
+  <script src="countries.js"></script>
+  <script src="l.js"></script>
+
+</body>
+</html>

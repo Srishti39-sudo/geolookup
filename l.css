@@ -1,0 +1,129 @@
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    font-family: "Segoe UI", sans-serif;
+  }
+  
+  body {
+    background: linear-gradient(135deg, #f4e4d3, #e7c8a0);
+    min-height: 100vh;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+  }
+  
+  .page {
+    width: 100%;
+    max-width: 550px;
+  }
+  
+  /* Tabs */
+  .tabs {
+    display: flex;
+    background: #fff;
+    border-radius: 12px 12px 0 0;
+    overflow: hidden;
+  }
+  
+  .tab {
+    flex: 1;
+    padding: 14px;
+    border: none;
+    background: #eee;
+    cursor: pointer;
+    font-weight: 600;
+  }
+  
+  .tab.active {
+    background: #f97316;
+    color: white;
+  }
+  
+  /* Card */
+  .card {
+    background: white;
+    padding: 30px;
+    border-radius: 0 0 16px 16px;
+    box-shadow: 0 10px 25px rgba(0, 0, 0, 0.08);
+  }
+  
+  .card h2 {
+    font-size: 22px;
+    margin-bottom: 8px;
+  }
+  
+  .subtitle {
+    font-size: 14px;
+    color: #666;
+    margin-bottom: 25px;
+  }
+  
+  /* Rows */
+  .row {
+    display: flex;
+    gap: 12px;
+    margin-bottom: 18px;
+  }
+  
+  .row input,
+  .row select {
+    flex: 1;
+    padding: 12px;
+    border-radius: 10px;
+    border: 1px solid #ddd;
+    font-size: 14px;
+    outline: none;
+    transition: 0.2s;
+  }
+  
+  .row input:focus,
+  .row select:focus {
+    border-color: #f97316;
+  }
+  
+  /* Button */
+  .submit-btn {
+    width: 100%;
+    padding: 14px;
+    background: #f97316;
+    border: none;
+    color: white;
+    font-size: 16px;
+    border-radius: 12px;
+    cursor: pointer;
+    font-weight: 600;
+    transition: 0.2s;
+  }
+  
+  .submit-btn:hover {
+    background: #ea580c;
+  }
+  .location-input-wrapper {
+    position: relative;
+    width: 100%;
+  }
+  
+  .suggestions-box {
+    position: absolute;
+    top: 100%;
+    left: 0;
+    width: 100%;
+    background: white;
+    border-radius: 10px;
+    box-shadow: 0 8px 20px rgba(0,0,0,0.1);
+    max-height: 200px;
+    overflow-y: auto;
+    z-index: 1000;
+  }
+  
+  .suggestion-item {
+    padding: 12px;
+    cursor: pointer;
+    transition: background 0.2s ease;
+  }
+  
+  .suggestion-item:hover {
+    background: #f3f3f3;
+  }
+  
