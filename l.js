@@ -29,6 +29,68 @@ const birthPlaceInput = document.getElementById("birthPlace");
 const suggestionsBox = document.getElementById("suggestionsBox");
 const form = document.getElementById("kundliForm");
 
+
+// ===============================
+// POPULATE DATE & TIME DROPDOWNS
+// ===============================
+
+document.addEventListener("DOMContentLoaded", () => {
+
+  const daySelect = document.querySelector("select[name='day']");
+  const monthSelect = document.querySelector("select[name='month']");
+  const yearSelect = document.querySelector("select[name='year']");
+  const hourSelect = document.querySelector("select[name='hour']");
+  const minuteSelect = document.querySelector("select[name='minute']");
+
+  // Days
+  for (let i = 1; i <= 31; i++) {
+    const option = document.createElement("option");
+    option.value = i;
+    option.textContent = i;
+    daySelect.appendChild(option);
+  }
+
+  // Months
+  for (let i = 1; i <= 12; i++) {
+    const option = document.createElement("option");
+    option.value = i;
+    option.textContent = i;
+    monthSelect.appendChild(option);
+  }
+
+  // Years
+  for (let i = 1950; i <= 2025; i++) {
+    const option = document.createElement("option");
+    option.value = i;
+    option.textContent = i;
+    yearSelect.appendChild(option);
+  }
+
+  // Hours
+  for (let i = 0; i <= 23; i++) {
+    const option = document.createElement("option");
+    option.value = i;
+    option.textContent = i.toString().padStart(2, "0");
+    hourSelect.appendChild(option);
+  }
+
+  // Minutes
+  for (let i = 0; i <= 59; i++) {
+    const option = document.createElement("option");
+    option.value = i;
+    option.textContent = i.toString().padStart(2, "0");
+    minuteSelect.appendChild(option);
+  }
+
+});
+
+
+
+
+
+
+
+
 // ===============================
 // AUTOCOMPLETE
 // ===============================
@@ -109,7 +171,7 @@ document.addEventListener("click", (e) => {
 // FORM SUBMIT
 // ===============================
 
-form.addEventListener("submit", (e) => {
+form.addEventListener("submit", async (e) => {
   e.preventDefault();
 
   if (!selectedLocation.lat) {
@@ -117,19 +179,40 @@ form.addEventListener("submit", (e) => {
     return;
   }
 
-  const birthData = {
+  const birthDate = `${form.elements["year"].value}-${form.elements["month"].value}-${form.elements["day"].value}`;
+  const birthTime = `${form.elements["hour"].value}:${form.elements["minute"].value}`;
+
+  const userData = {
     name: form.elements["name"].value,
     gender: form.elements["gender"].value,
-    day: parseInt(form.elements["day"].value),
-    month: parseInt(form.elements["month"].value),
-    year: parseInt(form.elements["year"].value),
-    hour: parseInt(form.elements["hour"].value),
-    minute: parseInt(form.elements["minute"].value),
-    location: selectedLocation
+    birthDate,
+    birthTime,
+    birthPlace: birthPlaceInput.value
   };
 
-  console.log("Final Birth Data:", birthData);
+  try {
+    const res = await fetch("/save-user", {
+      method: "POST",
+      headers: {
+        "Content-Type": "application/json"
+      },
+      body: JSON.stringify(userData)
+    });
 
-  // Later we will send this to backend
+    const data = await res.json();
+
+    if (res.ok) {
+      alert("Data saved successfully 💾");
+      console.log(data);
+      form.reset();
+    } else {
+      alert("Failed to save data");
+    }
+
+  } catch (err) {
+    console.error("Error saving user:", err);
+    alert("Server error");
+  }
 });
 
+  
